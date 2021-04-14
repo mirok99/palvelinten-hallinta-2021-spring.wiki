@@ -33,3 +33,12 @@ Lisäsin service.running:in ja - watch smb.conf:ille. Testasin molemmat ja ne to
 
 Toiminnan testauksen jälkeen tutustuin file.find:iin paremmin. Menin [saltin dokumentaatioon](https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.file.html#salt.modules.file.find) tutkimaan. Kokeilin file.find:ia poistamalla /etc/samba/smb.conf:in minionilla ja ajamalle sen jälkeen smb.sls. Komennolla sudo salt '*' file.find /etc/samba mtime=10s print=path,mtime sain: ![](https://i.gyazo.com/07a5f15337a9114e73bf321c9c3aecd2.png)
 Eli viimeisen kymmenen sekunnin aikana muokatut tiedostot ja aikaleimana järjestelmän tickit. Jos siis ymmärsin oikein mitä tulostin.
+
+Lähteet: [https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.file.html#salt.modules.file.find](https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.file.html#salt.modules.file.find)
+
+c) Aloitin tehtävän ajamalla c kohdassa esitellyn komennon sudo salt-call --local state.apply foo -l debug.
+![](https://i.gyazo.com/10dd271358a1ad8daa24246f70fd2213.png) Kuvankaappaus debugista.
+
+Salt aloittaa prosessin lukemalla minionin konfiguraatiot. Sen jälkeen ladataan [renderöijät](https://docs.saltproject.io/en/latest/ref/renderers/). Kun renderöijät on ladattu, voi salt lukea sls tiedoston sisällön. Sisällön luettuaan salt lataa tarvittavat statet eli file.managed tässä tapauksessa. Sitten salt ajaa sls tiedoston sisällön ja tulostaa vastauksen terminaaliin.
+
+Lähteet: [https://docs.saltproject.io/en/latest/ref/renderers/](https://docs.saltproject.io/en/latest/ref/renderers/) (Ei varsinainen lähde mutta kävin täällä tutustumassa renderöijiin.)
