@@ -16,4 +16,20 @@ Sitten aloin työstämään apachen uudelleenkäynnistämistä tiedoston muutoks
 ![](https://i.gyazo.com/b5270943bc89ca87ad1e2ac3d11612c4.png) Kuvankaappaus staten ajon jälkeen.
 ![](https://i.gyazo.com/c1852b88fef7ba4c153eeca518d12739.png) Kuvankaappaus uudesta default sivusta.
 Kokeilin vielä poistaa 000-default.conf:in ja ajaa sen jälkeen staten.
+
 ![](https://i.gyazo.com/5c438f6326cb08dd3c3bb6a9f6f07225.png) Toimi hienosti.
+![](https://i.gyazo.com/dade02e4c5875a3870ef8f0a5525aeaa.png) Kuva apache.sls tiedostosta
+
+
+Lähteet:
+[https://docs.saltproject.io/en/latest/ref/states/all/salt.states.service.html#starting-or-restarting-of-services-and-daemons](https://docs.saltproject.io/en/latest/ref/states/all/salt.states.service.html#starting-or-restarting-of-services-and-daemons)
+
+
+b) Uutena ohjelmana päätin asentaa linux palvelimet kurssilta tutun Samban. Alotin taas poistamalla vanhan asennuksen minionilta. Tein /srv/salt kansioon uuden kansion nimeltä samba, ja sinne smb.sls tiedoston. Ajoin staten ja Samba asentui minionille.
+
+Lisäsin smb.conf tiedostoon uuden sharen testausta varten. Kopioin smb.conf:in scp:llä. Lisäsin file.managed:in smb.conf tiedostolle.
+
+Lisäsin service.running:in ja - watch smb.conf:ille. Testasin molemmat ja ne toimivat oikein.
+
+Toiminnan testauksen jälkeen tutustuin file.find:iin paremmin. Menin [saltin dokumentaatioon](https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.file.html#salt.modules.file.find) tutkimaan. Kokeilin file.find:ia poistamalla /etc/samba/smb.conf:in minionilla ja ajamalle sen jälkeen smb.sls. Komennolla sudo salt '*' file.find /etc/samba mtime=10s print=path,mtime sain: ![](https://i.gyazo.com/07a5f15337a9114e73bf321c9c3aecd2.png)
+Eli viimeisen kymmenen sekunnin aikana muokatut tiedostot ja aikaleimana järjestelmän tickit. Jos siis ymmärsin oikein mitä tulostin.
